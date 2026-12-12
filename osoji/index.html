@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ōsōji Recipe · The Organizing Recipe™</title>
+<meta name="description" content="A Japanese year end tradition, made simple. Twelve mornings, one small space a day, so you walk into 2027 lighter.">
+<meta property="og:title" content="The Ōsōji Recipe: 12 Mornings to Welcome 2027">
+<meta property="og:description" content="One small space every morning from Dec 20 to 31. A Japanese tradition, the TOR way.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #FF7B5F;
+    --coral-light: #FF9B85;
+    --coral-deep: #E8613E;
+    --navy: #26447D;
+    --navy-dark: #1a2f5a;
+    --blue: #0084DD;
+    --cream: #FDF5ED;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  .jp { font-family: 'Noto Serif JP', serif; }
+
+  /* ── FADE-IN ON SCROLL ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  @keyframes pulse-orb {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1a2f5a 0%, #26447D 50%, #1e3a6e 100%);
+    padding: 80px 24px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,123,95,0.18) 0%, transparent 70%);
+    border-radius: 50%; animation: pulse-orb 4s ease-in-out infinite;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: 40%; left: -40px; width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(0,132,221,0.14) 0%, transparent 70%);
+    border-radius: 50%; animation: pulse-orb 5s ease-in-out infinite reverse;
+  }
+  .hero-inner { position: relative; z-index: 3; }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: var(--coral);
+    margin-bottom: 22px; display: inline-block; border: 1px solid rgba(255,123,95,0.3);
+    padding: 6px 16px; border-radius: 20px; background: rgba(255,123,95,0.08);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(42px, 8vw, 76px); font-weight: 700;
+    color: var(--white); line-height: 1.05; max-width: 720px; margin: 0 auto 22px;
+  }
+  .hero h1 .italic-coral { color: var(--coral); font-style: italic; display: block; font-weight: 400; }
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px); font-weight: 300; color: rgba(255,255,255,0.72);
+    max-width: 520px; margin: 0 auto 28px;
+  }
+  .hero-dates {
+    display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 40px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    color: var(--white); font-size: 14px; font-weight: 500; backdrop-filter: blur(6px);
+  }
+  .hero-dates b { color: var(--coral); font-weight: 600; }
+  .hero-dates .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+
+  .hero-art { position: relative; max-width: 560px; margin: 26px auto 0; z-index: 2; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .hero-vertical {
+    position: absolute; right: 2%; top: 6%; writing-mode: vertical-rl; font-family: 'Noto Serif JP', serif;
+    font-weight: 700; font-size: clamp(26px, 5vw, 44px); letter-spacing: 8px; color: rgba(255,255,255,0.9);
+    opacity: 0; animation: fade-in 1.4s ease 1.2s forwards;
+  }
+  .hero-hanko {
+    position: absolute; left: 5%; bottom: 16%; width: 54px; z-index: 3; height: 54px; border: 2.5px solid var(--coral);
+    border-radius: 9px; color: var(--coral); display: grid; place-items: center; font-family: 'Noto Serif JP', serif;
+    font-weight: 700; font-size: 12px; line-height: 1.05; text-align: center; transform: rotate(-8deg) scale(0);
+    animation: stamp .5s cubic-bezier(.3,1.6,.5,1) 1.8s forwards; background: rgba(255,123,95,0.06);
+  }
+  @keyframes stamp { to { transform: rotate(-8deg) scale(1); } }
+  @keyframes fade-in { to { opacity: 1; } }
+
+  #sun { transform-origin: 280px 230px; animation: sun-rise 2.2s cubic-bezier(.2,.8,.2,1) .2s both; }
+  @keyframes sun-rise { from { transform: translateY(120px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  #sunGlow { animation: glow 4s ease-in-out infinite; transform-origin: 280px 210px; }
+  @keyframes glow { 0%,100% { opacity: .35; transform: scale(1); } 50% { opacity: .6; transform: scale(1.08); } }
+  .cloud { animation: drift 9s ease-in-out infinite; }
+  .cloud.c2 { animation-duration: 12s; animation-direction: reverse; }
+  @keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+  #branch { animation: sway 6s ease-in-out infinite; transform-origin: 0 40px; }
+  @keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }
+
+  .hero-scroll-hint {
+    position: relative; z-index: 3; color: rgba(255,255,255,0.35); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; animation: bounce 2s infinite; padding: 18px 0 30px;
+  }
+  .hero-scroll-hint::after { content: ' ↓'; }
+
+  /* falling petals */
+  .petal-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .petal {
+    position: absolute; top: -30px; width: 14px; height: 14px;
+    animation: fall linear infinite;
+  }
+  .petal svg { width: 100%; height: 100%; animation: spin linear infinite; display: block; }
+  @keyframes fall {
+    0% { transform: translate(0, -20px); opacity: 0; }
+    10% { opacity: .95; }
+    100% { transform: translate(var(--drift, 60px), 105vh); opacity: 0; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── SEIGAIHA ── */
+  .seigaiha {
+    --a: #1e3a6e; --b: #2c4f8c; height: 46px; background-color: var(--a);
+    background-image:
+     radial-gradient(circle at 100% 150%,var(--a) 24%,var(--b) 24%,var(--b) 28%,var(--a) 28%,var(--a) 36%,var(--b) 36%,var(--b) 40%,transparent 40%,transparent),
+     radial-gradient(circle at 0 150%,var(--a) 24%,var(--b) 24%,var(--b) 28%,var(--a) 28%,var(--a) 36%,var(--b) 36%,var(--b) 40%,transparent 40%,transparent),
+     radial-gradient(circle at 50% 100%,var(--b) 10%,var(--a) 10%,var(--a) 23%,var(--b) 23%,var(--b) 30%,var(--a) 30%,var(--a) 43%,var(--b) 43%,var(--b) 50%,var(--a) 50%,var(--a) 63%,var(--b) 63%,var(--b) 71%,transparent 71%,transparent),
+     radial-gradient(circle at 100% 50%,var(--b) 5%,var(--a) 5%,var(--a) 15%,var(--b) 15%,var(--b) 20%,var(--a) 20%,var(--a) 29%,var(--b) 29%,var(--b) 34%,var(--a) 34%,var(--a) 44%,var(--b) 44%,var(--b) 49%,transparent 49%,transparent),
+     radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5%,var(--a) 15%,var(--b) 15%,var(--b) 20%,var(--a) 20%,var(--a) 29%,var(--b) 29%,var(--b) 34%,var(--a) 34%,var(--a) 44%,var(--b) 44%,var(--b) 49%,transparent 49%,transparent);
+    background-size: 60px 30px;
+    animation: waves 14s linear infinite;
+  }
+  @keyframes waves { to { background-position: 60px 0; } }
+
+  /* ── MATH BLOCK ── */
+  .math-block { background: var(--coral); padding: 64px 24px; text-align: center; position: relative; overflow: hidden; }
+  .math-block::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.04) 20px, rgba(255,255,255,0.04) 40px);
+  }
+  .math-inner { position: relative; z-index: 1; }
+  .math-equation { font-family: 'Playfair Display', serif; font-size: clamp(24px, 5vw, 46px); color: var(--white); font-weight: 700; line-height: 1.35; }
+  .math-equation .highlight { background: rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 8px; display: inline-block; margin: 4px 6px; }
+  .math-equation .eq { color: rgba(255,255,255,0.6); font-style: italic; font-size: 0.8em; }
+  .math-sub { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; }
+
+  /* ── PULLQUOTE ── */
+  .pullquote { background: var(--white); padding: 72px 24px; text-align: center; }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 80px; color: var(--coral); line-height: 0.5; margin-bottom: 24px; display: block; opacity: 0.4; }
+  .pullquote blockquote { font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 26px); font-style: italic; color: var(--navy); max-width: 680px; margin: 0 auto 24px; line-height: 1.65; }
+  .pullquote cite { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--coral); font-style: normal; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { max-width: 760px; margin: 0 auto; padding: 80px 24px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4.5vw, 42px); font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.2; }
+  .section-title em { color: var(--coral); font-weight: 400; }
+  .section-intro { font-size: 15px; color: var(--text-mid); margin-bottom: 40px; font-weight: 300; }
+  .body-text { font-size: 15px; color: var(--text-mid); font-weight: 300; margin-bottom: 18px; }
+
+  /* ── KANJI CARD ── */
+  .kanji-card {
+    background: var(--white); border-radius: 18px; padding: 34px 30px; margin: 10px 0 36px;
+    display: flex; gap: 28px; align-items: center; box-shadow: 0 4px 20px rgba(38,68,125,0.07);
+    border-left: 5px solid var(--coral); position: relative; overflow: hidden;
+  }
+  .kanji-card .big { font-family: 'Noto Serif JP', serif; font-size: clamp(54px, 10vw, 78px); color: var(--navy); font-weight: 700; line-height: 1; white-space: nowrap; }
+  .kanji-card .big span { display: inline-block; opacity: 0; transform: translateY(20px); transition: .6s cubic-bezier(.2,.8,.2,1); }
+  .kanji-card.visible .big span { opacity: 1; transform: none; }
+  .kanji-card.visible .big span:nth-child(2) { transition-delay: .2s; }
+  .kanji-card.visible .big span:nth-child(3) { transition-delay: .4s; }
+  .kanji-card .reading { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); font-weight: 600; margin-bottom: 6px; }
+  .kanji-card p { font-size: 14px; color: var(--text-mid); font-weight: 300; }
+  .kanji-card p b { color: var(--navy); font-weight: 600; }
+
+  .facts { display: grid; gap: 14px; margin-top: 30px; }
+  .fact { display: flex; gap: 18px; align-items: flex-start; background: var(--white); padding: 18px 22px; border-radius: 14px; box-shadow: 0 4px 20px rgba(38,68,125,0.06); transition: transform .3s ease; }
+  .fact:hover { transform: translateX(6px); }
+  .fact .n { font-family: 'Noto Serif JP', serif; font-weight: 700; color: var(--coral); font-size: 22px; line-height: 1.3; min-width: 26px; }
+  .fact p { font-size: 14px; color: var(--text-mid); font-weight: 300; }
+
+  /* ── WHY GRID (how it works / ingredients) ── */
+  .why-bg { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+  .why-grid.three { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .why-card { background: var(--cream); border-radius: 16px; padding: 30px 22px; transition: transform 0.3s ease, box-shadow 0.3s ease; border-bottom: 3px solid transparent; }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(38,68,125,0.12); border-bottom-color: var(--coral); }
+  .why-icon { font-family: 'Noto Serif JP', serif; font-size: 30px; font-weight: 700; color: var(--coral); margin-bottom: 12px; display: block; line-height: 1.1; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .why-card:hover .why-icon { transform: scale(1.15) rotate(-4deg); }
+  .why-card .ing { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--text-mid); opacity: .7; margin-bottom: 6px; }
+  .why-card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .why-card p { font-size: 13px; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+
+  /* ── STAT BAR ── */
+  .stat-bar { background: var(--navy); padding: 56px 24px; display: flex; justify-content: center; flex-wrap: wrap; }
+  .stat-item { text-align: center; padding: 20px 38px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--coral); line-height: 1; display: block; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 1px; margin-top: 6px; text-transform: uppercase; }
+
+  /* ── PROGRESS (sticky) ── */
+  .progress-wrap { position: sticky; top: 0; z-index: 50; background: rgba(26,47,90,0.94); backdrop-filter: blur(10px); box-shadow: 0 6px 24px rgba(26,47,90,0.18); }
+  .progress { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 12px 24px; }
+  .progress .label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); white-space: nowrap; }
+  .lanterns { display: flex; gap: 7px; flex: 1; justify-content: center; }
+  .lantern { width: 18px; height: 24px; border-radius: 9px; border: 1.5px solid var(--coral); position: relative; transition: background .4s, box-shadow .4s; }
+  .lantern::before { content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 3px; background: rgba(255,255,255,.7); transform: translateX(-50%); border-radius: 2px; }
+  .lantern.lit { background: var(--coral); box-shadow: 0 0 14px rgba(255,123,95,.75); animation: flicker 3s ease-in-out infinite; }
+  .lantern.pop { animation: pop .6s cubic-bezier(.3,1.8,.5,1); }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+  @keyframes flicker { 0%,100% { box-shadow: 0 0 12px rgba(255,123,95,.65); } 50% { box-shadow: 0 0 20px rgba(255,123,95,.95); } }
+  .count { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--coral); font-size: 18px; white-space: nowrap; }
+
+  /* ── DAY CARDS (step-card style) ── */
+  .steps-list { display: flex; flex-direction: column; gap: 20px; }
+  .step-card {
+    background: var(--white); border-radius: 16px; padding: 28px 28px 26px 24px; display: flex; gap: 20px; align-items: flex-start;
+    border-left: 5px solid var(--coral); box-shadow: 0 4px 20px rgba(38,68,125,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background .4s ease; position: relative; overflow: hidden;
+  }
+  .step-card:hover { transform: translateX(6px) translateY(-2px); box-shadow: 0 12px 40px rgba(38,68,125,0.14); }
+  .step-card.blue { border-left-color: var(--blue); }
+  .step-card.soft { background: linear-gradient(135deg, #fff 0%, #FFF3EC 100%); }
+  .step-card .kanji-bg { position: absolute; right: 18px; top: 10px; font-family: 'Noto Serif JP', serif; font-weight: 700; font-size: 82px; line-height: 1; color: var(--navy); opacity: .05; pointer-events: none; }
+  .step-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--coral); line-height: 1; min-width: 50px; opacity: 0.85; }
+  .step-card.blue .step-number { color: var(--blue); }
+  .step-body { flex: 1; position: relative; z-index: 1; }
+  .step-date { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); opacity: .75; }
+  .today-tag { display: none; margin-left: 6px; color: var(--blue); opacity: 1; }
+  .step-card.today .today-tag { display: inline; }
+  .step-card.today { box-shadow: 0 0 0 2px var(--blue), 0 12px 40px rgba(0,132,221,0.18); }
+  .step-title { font-size: 18px; font-weight: 600; color: var(--navy); margin: 4px 0 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .step-time { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--white); background: var(--navy); padding: 3px 10px; border-radius: 20px; }
+  .step-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+  .let-label { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--coral); margin: 16px 0 6px; }
+  .let-list { list-style: none; display: grid; gap: 4px; }
+  .let-list li { font-size: 14px; color: var(--text-mid); font-weight: 300; padding-left: 20px; position: relative; }
+  .let-list li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--coral); }
+  .ritual { margin-top: 14px; background: var(--cream); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--navy); }
+  .ritual b { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--coral-deep); }
+
+  .done-btn {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    border: 1.5px solid var(--navy); background: transparent; color: var(--navy);
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .4px;
+    padding: 10px 20px; border-radius: 50px; transition: all .25s ease; position: relative;
+  }
+  .done-btn:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+  .done-btn .box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid currentColor; display: grid; place-items: center; }
+  .done-btn .box svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 3; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s ease .1s; }
+  .step-card.done { border-left-color: var(--coral); }
+  .step-card.done .done-btn { background: var(--coral); border-color: var(--coral); color: var(--white); animation: btn-glow 2.5s ease-in-out 1; }
+  .step-card.done .done-btn .box svg { stroke-dashoffset: 0; }
+  .step-card.done .step-number { opacity: 1; }
+
+  .step-card.final { background: linear-gradient(135deg, #1a2f5a 0%, var(--navy) 60%, #1e3a6e 100%); border-left-color: var(--coral); }
+  .step-card.final .step-title { color: var(--white); }
+  .step-card.final .step-desc, .step-card.final .let-list li { color: rgba(255,255,255,0.78); }
+  .step-card.final .step-date { color: rgba(255,255,255,0.7); }
+  .step-card.final .step-time { background: var(--coral); }
+  .step-card.final .ritual { background: rgba(255,255,255,0.08); color: var(--white); }
+  .step-card.final .kanji-bg { color: var(--white); opacity: .07; }
+  .step-card.final .done-btn { border-color: rgba(255,255,255,.8); color: var(--white); }
+  .step-card.final .done-btn:hover { background: var(--white); color: var(--navy); }
+  .step-card.final.done .done-btn { background: var(--coral); border-color: var(--coral); color: var(--white); }
+
+  /* celebration */
+  .celebrate {
+    display: none; margin-top: 24px; text-align: center; background: var(--white); border-radius: 18px; padding: 34px 24px;
+    box-shadow: 0 12px 40px rgba(38,68,125,0.12); border-bottom: 4px solid var(--coral);
+  }
+  .celebrate.show { display: block; animation: rise .8s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+  .celebrate .jp { font-size: 34px; color: var(--coral); font-weight: 700; }
+  .celebrate h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 26px; margin: 6px 0; }
+  .celebrate p { font-size: 14px; color: var(--text-mid); font-weight: 300; }
+
+  .burst { position: fixed; pointer-events: none; z-index: 200; width: 12px; height: 12px; }
+  .burst svg { width: 100%; height: 100%; display: block; }
+
+  /* ── MINDSET BLOCK ── */
+  .mindset-block { background: linear-gradient(135deg, var(--coral) 0%, #e8613e 100%); padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+  .mindset-block::before { content: '"'; position: absolute; top: -20px; left: 5%; font-family: 'Playfair Display', serif; font-size: 200px; color: rgba(255,255,255,0.07); line-height: 1; }
+  .mindset-block .kanji-float { position: absolute; right: 6%; bottom: -10px; font-family: 'Noto Serif JP', serif; font-size: 150px; font-weight: 700; color: rgba(255,255,255,0.08); line-height: 1; }
+  .mindset-block blockquote { font-family: 'Playfair Display', serif; font-size: clamp(19px, 3.2vw, 30px); font-style: italic; color: var(--white); max-width: 640px; margin: 0 auto; line-height: 1.6; position: relative; z-index: 1; }
+
+  /* ── RULES ── */
+  .rules { display: grid; gap: 14px; }
+  .rule { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 20px rgba(38,68,125,0.06); transition: transform .3s ease, box-shadow .3s ease; }
+  .rule:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(38,68,125,0.12); }
+  .rule .ico { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--coral); color: var(--white); display: grid; place-items: center; font-family: 'Noto Serif JP', serif; font-weight: 700; font-size: 15px; }
+  .rule h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .rule p { font-size: 13.5px; color: var(--text-mid); font-weight: 300; }
+
+  /* ── CTA ── */
+  .cta-section { background: linear-gradient(135deg, #1a2f5a 0%, var(--navy) 60%, #1e3a6e 100%); padding: 96px 24px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,123,95,0.12) 0%, transparent 65%); border-radius: 50%; animation: pulse-orb 5s ease-in-out infinite;
+  }
+  .cta-inner { position: relative; z-index: 2; }
+  .cta-sun { width: 84px; height: 84px; border-radius: 50%; background: var(--coral); margin: 0 auto 28px; box-shadow: 0 0 0 12px rgba(255,123,95,.12), 0 0 0 26px rgba(255,123,95,.06); animation: glow 4s ease-in-out infinite; }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4.5vw, 44px); color: var(--white); font-weight: 700; max-width: 600px; margin: 0 auto 18px; line-height: 1.2; }
+  .cta-section h2 em { color: var(--coral); font-weight: 400; }
+  .cta-section p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto 44px; font-weight: 300; line-height: 1.75; }
+  .cta-btn {
+    display: inline-block; background: var(--coral); color: var(--white); font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600;
+    padding: 18px 52px; border-radius: 50px; text-decoration: none; letter-spacing: 0.5px; box-shadow: 0 0 0 0 rgba(255,123,95,0.5);
+    animation: btn-glow 2.5s ease-in-out infinite; transition: transform 0.2s, opacity 0.2s; position: relative;
+  }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.03); opacity: 0.93; }
+  @keyframes btn-glow {
+    0% { box-shadow: 0 0 0 0 rgba(255,123,95,0.55), 0 8px 32px rgba(255,123,95,0.35); }
+    70% { box-shadow: 0 0 0 18px rgba(255,123,95,0), 0 8px 32px rgba(255,123,95,0.35); }
+    100% { box-shadow: 0 0 0 0 rgba(255,123,95,0), 0 8px 32px rgba(255,123,95,0.35); }
+  }
+  .cta-note { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.3px; }
+
+  /* ── FOOTER ── */
+  footer { background: #111827; padding: 36px 24px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+  footer .jp { display: block; font-size: 18px; color: var(--coral); margin-bottom: 4px; letter-spacing: 3px; }
+  footer em { display: block; margin-bottom: 12px; }
+  footer span { color: var(--coral); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .step-card { flex-direction: column; gap: 6px; padding: 24px 20px 22px 18px; }
+    .step-number { font-size: 32px; }
+    .step-card .kanji-bg { font-size: 64px; }
+    .stat-item { padding: 16px 24px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); width: 100%; }
+    .stat-item:last-child { border-bottom: none; }
+    .kanji-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .progress .label { display: none; }
+    .lanterns { gap: 5px; }
+    .lantern { width: 15px; height: 21px; }
+    .hero-hanko { width: 44px; height: 44px; font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .kanji-card .big span { opacity: 1 !important; transform: none !important; }
+    .petal-layer { display: none; }
+    .hero-vertical { opacity: 1; }
+    .hero-hanko { transform: rotate(-8deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="petal-layer" id="petals" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow reveal visible">Free Resource · The Organizing Recipe™</p>
+    <h1 class="reveal visible" style="transition-delay:0.1s">
+      The Ōsōji
+      <span class="italic-coral">Recipe</span>
+    </h1>
+    <p class="hero-sub reveal visible" style="transition-delay:0.2s">A Japanese year end tradition, made simple. Twelve quiet mornings, one small space a day, so you walk into 2027 lighter.</p>
+    <div class="hero-dates reveal visible" style="transition-delay:0.3s"><span><b>Dec 20</b> to <b>Dec 31</b></span><span class="dot"></span><span>15 minutes a morning</span></div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-vertical">大掃除</div>
+    <div class="hero-hanko">TOR<br>整</div>
+    <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sunG" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFA58E"/>
+          <stop offset="100%" stop-color="#FF7B5F"/>
+        </radialGradient>
+        <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+          <stop offset="40%" stop-color="#FF7B5F" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#FF7B5F" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5B83C7"/>
+          <stop offset="100%" stop-color="#2C4F8C"/>
+        </linearGradient>
+        <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity=".04"/>
+        </linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e3a6e" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#1e3a6e" stop-opacity="1"/>
+        </linearGradient>
+        <g id="bl">
+          <circle cx="0" cy="-6.5" r="5.8"/><circle cx="6.2" cy="-2" r="5.8"/><circle cx="3.8" cy="5.3" r="5.8"/><circle cx="-3.8" cy="5.3" r="5.8"/><circle cx="-6.2" cy="-2" r="5.8"/>
+        </g>
+      </defs>
+
+      <circle id="sunGlow" cx="280" cy="210" r="175" fill="url(#glowG)"/>
+      <circle id="sun" cx="280" cy="210" r="118" fill="url(#sunG)"/>
+
+      <g fill="none" stroke="#FDF5ED" stroke-width="4.5" stroke-linecap="round" opacity=".9">
+        <path class="cloud" d="M150 150 h90 a15 15 0 0 0 0 -30 a15 15 0 0 0 -15 15"/>
+        <path class="cloud c2" d="M330 112 h100 a13 13 0 0 0 0 -26"/>
+      </g>
+
+      <path d="M-10 360 L110 220 L180 280 L250 215 L340 300 L440 205 L570 320 L570 360 Z" fill="url(#back)"/>
+      <path d="M40 360 C140 300 215 210 258 158 L318 158 C361 210 436 300 536 360 Z" fill="url(#fuji)"/>
+      <path d="M258 158 L318 158 C331 174 342 188 353 203 L338 196 L325 212 L309 196 L291 216 L275 198 L260 214 L246 206 L232 212 C241 196 250 176 258 158 Z" fill="#FDF5ED"/>
+      <rect x="0" y="270" width="560" height="90" fill="url(#mist)"/>
+      <g stroke="#FDF5ED" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+        <line class="cloud" x1="60" y1="318" x2="180" y2="318"/>
+        <line class="cloud c2" x1="380" y1="334" x2="510" y2="334"/>
+      </g>
+
+      <g id="branch">
+        <path d="M-10 40 C55 58 95 88 140 138 C163 163 190 174 222 180" fill="none" stroke="#14213D" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M88 86 C102 66 118 55 138 49" fill="none" stroke="#14213D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M140 138 C140 116 149 100 163 91" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round"/>
+        <g fill="#FF7B5F"><use href="#bl" x="138" y="47"/><use href="#bl" x="165" y="89"/><use href="#bl" x="222" y="180"/><use href="#bl" x="58" y="58"/></g>
+        <g fill="#FDF5ED"><use href="#bl" x="108" y="110"/><use href="#bl" x="190" y="168"/><use href="#bl" x="28" y="42"/></g>
+        <g fill="#FFD36E"><circle cx="138" cy="47" r="2.2"/><circle cx="165" cy="89" r="2.2"/><circle cx="222" cy="180" r="2.2"/><circle cx="58" cy="58" r="2.2"/><circle cx="108" cy="110" r="2.2"/><circle cx="190" cy="168" r="2.2"/><circle cx="28" cy="42" r="2.2"/></g>
+      </g>
+    </svg>
+  </div>
+  <p class="hero-scroll-hint">Scroll to begin</p>
+</section>
+
+<div class="seigaiha" aria-hidden="true"></div>
+
+<!-- MATH BLOCK -->
+<div class="math-block">
+  <div class="math-inner reveal">
+    <p class="math-equation">
+      <span class="highlight">15 minutes</span>
+      <span class="eq">×</span>
+      <span class="highlight">12 mornings</span>
+      <span class="eq"> = </span>
+      a home ready for 2027
+    </p>
+    <p class="math-sub">No marathon weekends. Just one small space, every morning, until December 31.</p>
+  </div>
+</div>
+
+<!-- LORENA QUOTE -->
+<div class="pullquote">
+  <span class="quote-mark reveal">"</span>
+  <blockquote class="reveal">"Clutter is rarely about stuff. It's about decisions we postponed. Ōsōji gives those decisions a deadline, and a little ceremony."</blockquote>
+  <cite class="reveal reveal-delay-1">Lorena Duarte · The Organizing Recipe™</cite>
+</div>
+
+<!-- STORY -->
+<div class="section">
+  <p class="section-label reveal">Where It Comes From</p>
+  <h2 class="section-title reveal reveal-delay-1">A home ready to <em>receive</em> the new year</h2>
+
+  <div class="kanji-card reveal reveal-delay-2" id="kanjiCard">
+    <div class="big"><span>大</span><span>掃</span><span>除</span></div>
+    <div>
+      <div class="reading">Ō · sō · ji</div>
+      <p><b>Ō</b> means big. <b>Sōji</b> means cleaning. Together they name one of Japan's most loved year end rituals: the big reset before the new year arrives.</p>
+    </div>
+  </div>
+
+  <p class="body-text reveal">In Japan, the last days of December are for resetting the home. Families, schools and offices clear out, wipe down and put everything back in its place before January 1. The idea is old and beautiful: you make room so the new year can come in, and you don't drag the weight of the old one with you.</p>
+  <p class="body-text reveal">We love it because it's exactly what we see in every home we organize. A little every day works better than one exhausting weekend, and a home that's ready feels different the moment you walk in.</p>
+
+  <div class="facts">
+    <div class="fact reveal reveal-delay-1"><div class="n">一</div><p>Tradition says the new year is welcomed into the home, so the home should be ready to receive it.</p></div>
+    <div class="fact reveal reveal-delay-2"><div class="n">二</div><p>Many families start in the back rooms and finish at the front door, the place where the new year walks in.</p></div>
+    <div class="fact reveal reveal-delay-3"><div class="n">三</div><p>On the night of December 31, temple bells ring 108 times to let go of the year that's ending.</p></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="why-bg">
+  <div class="section">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal reveal-delay-1">Small, every morning,<br>until it's done.</h2>
+    <p class="section-intro reveal reveal-delay-2">Four rules. That's the whole recipe.</p>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1"><span class="why-icon">朝</span><h3>One morning</h3><p>Do it before the day gets loud. Coffee in one hand, a bag in the other.</p></div>
+      <div class="why-card reveal reveal-delay-2"><span class="why-icon">一</span><h3>One space</h3><p>A shelf, a drawer, a corner. Small enough to finish, every single time.</p></div>
+      <div class="why-card reveal reveal-delay-3"><span class="why-icon">十五</span><h3>15 minutes</h3><p>Set a timer. When it rings, you stop. Done is better than perfect.</p></div>
+      <div class="why-card reveal reveal-delay-4"><span class="why-icon">謝</span><h3>One thank you</h3><p>Before something leaves, thank it. It changes how letting go feels.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item reveal reveal-delay-1"><span class="stat-num" data-target="12">0</span><span class="stat-label">Mornings</span></div>
+  <div class="stat-item reveal reveal-delay-2"><span class="stat-num" data-target="15">0</span><span class="stat-label">Minutes a day</span></div>
+  <div class="stat-item reveal reveal-delay-3"><span class="stat-num" data-target="1">0</span><span class="stat-label">Space at a time</span></div>
+  <div class="stat-item reveal reveal-delay-4"><span class="stat-num">0</span><span class="stat-label">Marathon weekends</span></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress">
+    <div class="label">My Ōsōji</div>
+    <div class="lanterns" id="lanterns" aria-label="Progress"></div>
+    <div class="count"><span id="count">0</span>/12</div>
+  </div>
+</div>
+
+<!-- DAYS -->
+<div class="section" id="days">
+  <p class="section-label reveal">The 12 Mornings</p>
+  <h2 class="section-title reveal reveal-delay-1">Your Ōsōji <em>calendar</em></h2>
+  <p class="section-intro reveal reveal-delay-2">Tap "Mark as done" after each morning and watch a lantern light up. Your progress stays saved on this phone, so come back every day.</p>
+  <div class="steps-list" id="daysList"></div>
+  <div class="celebrate" id="celebrate">
+    <div class="jp">あけましておめでとう</div>
+    <h3>Your home is ready for 2027</h3>
+    <p>Twelve mornings, done. Open the door and let the new year in.</p>
+  </div>
+</div>
+
+<!-- MINDSET -->
+<div class="mindset-block">
+  <div class="kanji-float jp" aria-hidden="true">新</div>
+  <blockquote class="reveal">"You're not throwing things away. You're making room for the year you actually want to live."</blockquote>
+</div>
+
+<!-- INGREDIENTS -->
+<div class="why-bg">
+  <div class="section">
+    <p class="section-label reveal">Ōsōji, The TOR Way</p>
+    <h2 class="section-title reveal reveal-delay-1">Three ingredients from our method</h2>
+    <p class="section-intro reveal reveal-delay-2">Every home we organize follows The Organizing Recipe method. These three are the heart of this challenge.</p>
+    <div class="why-grid three">
+      <div class="why-card reveal reveal-delay-1"><div class="ing">Ingredient 1</div><h3>Edit with Intention</h3><p>You're choosing what deserves a place in the year you're about to live. One question per item: does this belong in my 2027?</p></div>
+      <div class="why-card reveal reveal-delay-2"><div class="ing">Ingredient 4</div><h3>Reduce Mental Load</h3><p>Every object you keep is a small decision your brain carries around. Fewer things in a drawer means fewer things on your mind.</p></div>
+      <div class="why-card reveal reveal-delay-3"><div class="ing">Ingredient 5</div><h3>Support Life Transitions</h3><p>A new year is a transition. Your home can hold you back or walk with you. These twelve mornings are how you make it walk with you.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="section">
+  <p class="section-label reveal">A Few Gentle Rules</p>
+  <h2 class="section-title reveal reveal-delay-1">So it stays <em>easy</em></h2>
+  <p class="section-intro reveal reveal-delay-2">Little things that keep the momentum going.</p>
+  <div class="rules">
+    <div class="rule reveal reveal-delay-1"><div class="ico">一</div><div><h4>Missed a morning? Keep going.</h4><p>Just do today's space. There is no catching up and no falling behind.</p></div></div>
+    <div class="rule reveal reveal-delay-2"><div class="ico">二</div><div><h4>Three bags, always ready.</h4><p>Donate, recycle, trash. Have them out before the timer starts so nothing waits for "later."</p></div></div>
+    <div class="rule reveal reveal-delay-3"><div class="ico">三</div><div><h4>Out the door the same day.</h4><p>A donation bag that stays in the trunk for a month is just clutter on wheels.</p></div></div>
+    <div class="rule reveal reveal-delay-4"><div class="ico">四</div><div><h4>Don't buy containers yet.</h4><p>Edit first. Once you see what stays, you'll know exactly what you need, if anything.</p></div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-sun reveal" aria-hidden="true"></div>
+    <h2 class="reveal">Start 2027 in a home that <em>holds itself together</em></h2>
+    <p class="reveal reveal-delay-1">If some spaces feel too big for 15 minutes, that's what we're here for. Lorena builds systems that fit your real life, so the calm lasts long after January.</p>
+    <a class="cta-btn reveal reveal-delay-2" href="https://www.theorganizingrecipe.com/book-online" target="_blank" rel="noopener">Book a Session</a>
+    <p class="cta-note reveal reveal-delay-3">In person in Denver and virtually anywhere in the US</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="jp">良いお年を</span>
+  <em>Yoi otoshi wo. Have a good new year.</em>
+  <p>The Organizing Recipe™ · Denver, CO · <span>@theorganizingrecipe</span></p>
+</footer>
+
+<script>
+  const DAYS = [
+    {n:1,k:"一",date:"Sun · Dec 20",iso:"2026-12-20",title:"The fridge",time:"15 min",
+     intro:"We start where fresh starts live. A clean fridge makes every meal of the week feel easier.",
+     let:["Sauces and dressings past their date","Leftovers you already know nobody will eat","The jar you bought for one single recipe"],
+     ritual:"Wipe one shelf and put the foods you love most at eye level."},
+    {n:2,k:"二",date:"Mon · Dec 21",iso:"2026-12-21",tone:"blue",title:"The pantry",time:"15 min",
+     intro:"The pantry is where duplicates hide. Today you find them before you buy a fourth bag of rice.",
+     let:["Anything expired, no second chances","Open duplicates: combine them into one","Snacks that have been there since summer"],
+     ritual:"Make a small \"use first\" basket and put it at the front."},
+    {n:3,k:"三",date:"Tue · Dec 22",iso:"2026-12-22",title:"Kitchen drawers",time:"15 min",
+     intro:"Pick the drawer you open most. If it fights you every day, it goes first.",
+     let:["The third spatula and the fifth wooden spoon","Takeout utensils and loose soy sauce packets","Tools you can't name or haven't used this year"],
+     ritual:"One drawer, one purpose. Give it a name in your head."},
+    {n:4,k:"四",date:"Wed · Dec 23",iso:"2026-12-23",tone:"blue",title:"Bathroom cabinet",time:"15 min",
+     intro:"Small space, big daily impact. This is the first thing you see every morning.",
+     let:["Expired products and old sunscreen","Hotel samples you'll never take anywhere","Products that just didn't work for you"],
+     ritual:"Keep only what you use weekly at hand height."},
+    {n:5,k:"五",date:"Thu · Dec 24",iso:"2026-12-24",soft:true,title:"Just one drawer",time:"10 min",
+     intro:"It's Christmas Eve. Today is soft on purpose. Choose the one drawer that annoys you the most.",
+     let:["Everything that doesn't belong in that drawer","Things you put there \"for now\" months ago"],
+     ritual:"Empty it completely, then put back only what truly lives there."},
+    {n:6,k:"六",date:"Fri · Dec 25",iso:"2026-12-25",tone:"blue",soft:true,title:"A morning of noticing",time:"No tasks",
+     intro:"Merry Christmas. No bags, no timer today. Walk through your home slowly with something warm in your hands.",
+     let:["Nothing. Today you just look."],
+     ritual:"Notice one corner that gives you peace and one that makes you sigh. Write down three things your home did for you this year."},
+    {n:7,k:"七",date:"Sat · Dec 26",iso:"2026-12-26",title:"The closet",time:"20 min",
+     intro:"New gifts just arrived. Perfect timing for the one in, one out rule.",
+     let:["One piece out for every new piece in","What doesn't fit the body you have today","The \"someday\" clothes that never had their day"],
+     ritual:"Hold each piece for a second and say thank you before it goes in the bag."},
+    {n:8,k:"八",date:"Sun · Dec 27",iso:"2026-12-27",tone:"blue",title:"Paper and mail",time:"15 min",
+     intro:"Paper piles are postponed decisions with a stamp on them. Today you decide.",
+     let:["Old receipts you'll never return","Manuals you can find online","Expired coupons and flyers"],
+     ritual:"Sort into three: act, file, release. Start one clean folder for 2027."},
+    {n:9,k:"九",date:"Mon · Dec 28",iso:"2026-12-28",title:"Your phone photos",time:"15 min",
+     intro:"Digital clutter is still clutter. It just doesn't take up space on the counter.",
+     let:["Screenshots you already used","Duplicates and blurry shots","Photos of things you no longer own"],
+     ritual:"Choose 12 favorite photos of 2026, one per month, and save them in an album."},
+    {n:10,k:"十",date:"Tue · Dec 29",iso:"2026-12-29",tone:"blue",title:"Nightstand and bedroom",time:"15 min",
+     intro:"The last thing you see at night and the first thing in the morning. It deserves calm.",
+     let:["Everything that piled up on the nightstand","Extra chargers and tangled cables","Half read things you won't finish"],
+     ritual:"Leave only three things on your nightstand."},
+    {n:11,k:"十一",date:"Wed · Dec 30",iso:"2026-12-30",title:"The living room",time:"20 min",
+     intro:"The room everyone shares. Today everything goes back home.",
+     let:["Decor that doesn't feel like you anymore","Extra throws and pillows nobody uses","Old magazines and catalogs"],
+     ritual:"Return every object to its room, then clear one surface completely."},
+    {n:12,k:"十二",date:"Thu · Dec 31",iso:"2026-12-31",final:true,title:"The entryway",time:"20 min",
+     intro:"We finish at your front door, the place where the new year walks in. Make it welcoming.",
+     let:["Shoes nobody has worn this season","Bags, keys and things that \"live\" by the door but shouldn't","Mail and packages that never made it inside"],
+     ritual:"Sweep toward the door, open the windows for a few minutes, and place one beautiful thing to welcome 2027."}
+  ];
+
+  const KEY = "tor-osoji-2027";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } }
+  function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e) {} }
+  let state = load();
+  const d = new Date();
+  const today = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const BLOSSOM = c => `<svg viewBox="-12 -12 24 24"><g fill="${c}"><circle cx="0" cy="-6.5" r="5.8"/><circle cx="6.2" cy="-2" r="5.8"/><circle cx="3.8" cy="5.3" r="5.8"/><circle cx="-3.8" cy="5.3" r="5.8"/><circle cx="-6.2" cy="-2" r="5.8"/></g><circle r="2" fill="#FFD36E"/></svg>`;
+
+  // build day cards
+  const list = document.getElementById("daysList");
+  DAYS.forEach((x, i) => {
+    const el = document.createElement("article");
+    el.className = "step-card reveal reveal-delay-" + ((i % 3) + 1) + (x.tone ? " " + x.tone : "") + (x.soft ? " soft" : "") + (x.final ? " final" : "") + (x.iso === today ? " today" : "");
+    el.dataset.n = x.n;
+    el.innerHTML = `
+      <div class="kanji-bg">${x.k}</div>
+      <div class="step-number">${String(x.n).padStart(2,"0")}</div>
+      <div class="step-body">
+        <div class="step-date">${x.date}<span class="today-tag">· Today</span></div>
+        <div class="step-title">${x.title} <span class="step-time">${x.time}</span></div>
+        <p class="step-desc">${x.intro}</p>
+        <div class="let-label">Let go of</div>
+        <ul class="let-list">${x.let.map(l => `<li>${l}</li>`).join("")}</ul>
+        <div class="ritual"><b>The ritual:</b> ${x.ritual}</div>
+        <button class="done-btn" data-n="${x.n}"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3"/></svg></span><span class="txt">Mark as done</span></button>
+      </div>`;
+    list.appendChild(el);
+  });
+
+  const lanterns = document.getElementById("lanterns");
+  for (let i = 1; i <= 12; i++) { const l = document.createElement("div"); l.className = "lantern"; l.dataset.n = i; lanterns.appendChild(l); }
+
+  function render() {
+    let c = 0;
+    document.querySelectorAll(".step-card").forEach(card => {
+      const on = !!state[card.dataset.n];
+      card.classList.toggle("done", on);
+      card.querySelector(".txt").textContent = on ? "Done. Arigatō." : "Mark as done";
+      if (on) c++;
+    });
+    document.querySelectorAll(".lantern").forEach(l => l.classList.toggle("lit", !!state[l.dataset.n]));
+    document.getElementById("count").textContent = c;
+    document.getElementById("celebrate").classList.toggle("show", c === 12);
+    return c;
+  }
+
+  function burst(x, y, n) {
+    if (reduce) return;
+    const colors = ["#FF7B5F", "#FDF5ED", "#FF9B85", "#ffffff"];
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("div");
+      p.className = "burst";
+      p.innerHTML = BLOSSOM(colors[i % colors.length]);
+      p.style.left = x + "px"; p.style.top = y + "px";
+      const s = 8 + Math.random() * 10; p.style.width = p.style.height = s + "px";
+      document.body.appendChild(p);
+      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 90;
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(.3) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist - 30}px)) scale(1) rotate(${Math.random()*360}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang)*dist*1.2}px), calc(-50% + ${Math.sin(ang)*dist + 80}px)) scale(.8) rotate(${Math.random()*720}deg)`, opacity: 0 }
+      ], { duration: 1300 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => p.remove();
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".done-btn"); if (!b) return;
+    const n = b.dataset.n; state[n] = !state[n]; save(state);
+    const c = render();
+    if (state[n]) {
+      const r = b.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 16);
+      const l = document.querySelector(`.lantern[data-n="${n}"]`);
+      l.classList.remove("pop"); void l.offsetWidth; l.classList.add("pop");
+      if (c === 12) setTimeout(() => { burst(window.innerWidth / 2, window.innerHeight / 2, 60); document.getElementById("celebrate").scrollIntoView({ behavior: "smooth", block: "center" }); }, 500);
+    }
+  });
+  render();
+
+  // falling petals in hero
+  if (!reduce) {
+    const layer = document.getElementById("petals");
+    const count = window.innerWidth < 600 ? 12 : 22;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.innerHTML = BLOSSOM(i % 3 === 0 ? "#FDF5ED" : "#FF9B85");
+      const size = 8 + Math.random() * 10, dur = 9 + Math.random() * 9;
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.width = p.style.height = size + "px";
+      p.style.opacity = .85;
+      p.style.setProperty("--drift", (Math.random() * 160 - 40) + "px");
+      p.style.animationDuration = dur + "s";
+      p.style.animationDelay = (-Math.random() * dur) + "s";
+      p.firstChild.style.animationDuration = (4 + Math.random() * 5) + "s";
+      layer.appendChild(p);
+    }
+  }
+
+  // scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // counters
+  function animateCount(el, target) {
+    let start = 0; const duration = 1600;
+    const step = t => { if (!start) start = t; const p = Math.min((t - start) / duration, 1); el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target); if (p < 1) requestAnimationFrame(step); else el.textContent = target; };
+    requestAnimationFrame(step);
+  }
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { const t = parseInt(e.target.dataset.target); if (t) animateCount(e.target, t); counterObserver.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll("[data-target]").forEach(el => counterObserver.observe(el));
+
+  // jump to today's card during the challenge
+  const t = document.querySelector(".step-card.today");
+  if (t && !location.hash) setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "center" }), 1200);
+</script>
+</body>
+</html>
